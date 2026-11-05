@@ -1,0 +1,39 @@
+# CASE-03 scoping checklist. Each id is answered by casebook/analytics/case03.py.
+case_id: CASE-03
+questions:
+  - id: initial_access_request
+    scope: how
+    ask: Which HTTP request gave the attacker initial access?
+  - id: web_shell_path
+    scope: how
+    ask: Where on disk is the web shell?
+  - id: web_shell_url
+    scope: how
+    ask: Which URL did the attacker use to drive it?
+  - id: attacker_ips
+    scope: who
+    ask: Every external IP that uploaded to or invoked the web shell.
+  - id: commands_run
+    scope: how far
+    ask: Every discovery command run as www-data, in order.
+  - id: privesc
+    scope: how far
+    ask: How did the attacker get from www-data to root?
+  - id: persistence_artifacts
+    scope: how far
+    ask: Every persistence artifact to remove (cron, SSH keys, dropped binaries).
+  - id: c2_pool
+    scope: how far
+    ask: The outbound mining-pool / C2 destination (ip:port).
+  - id: lateral_movement_target
+    scope: how far
+    ask: Did the attacker try to reach another internal host? Which one?
+  - id: lateral_movement_succeeded
+    scope: how far
+    ask: Did that attempt succeed? Prove it from the target host's auth log.
+  - id: log_tampering
+    scope: how far
+    ask: What log-tampering action was attempted?
+  - id: ongoing
+    scope: is it over
+    ask: Is attacker persistence or outbound mining still active?

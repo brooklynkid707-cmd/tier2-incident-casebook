@@ -1,0 +1,80 @@
+[
+  {
+    "type": "UnauthorizedAccess:IAMUser/MaliciousIPCaller.Custom",
+    "severity": 8.0,
+    "title": "API GetCallerIdentity was invoked from a known malicious IP address.",
+    "createdAt": "2026-09-30T06:18:00Z",
+    "resource": {
+      "accessKeyDetails": {
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      }
+    },
+    "service": {
+      "eventFirstSeen": "2026-09-30T06:14:22Z",
+      "eventLastSeen": "2026-09-30T06:31:10Z",
+      "action": {
+        "awsApiCallAction": {
+          "remoteIpDetails": {
+            "ipAddressV4": "203.0.113.200",
+            "country": {
+              "countryName": "Nigeria"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "Exfiltration:S3/ObjectRead.Unusual",
+    "severity": 8.0,
+    "title": "Unusual volume of S3 object reads from customer-data bucket.",
+    "createdAt": "2026-09-30T06:35:00Z",
+    "resource": {
+      "accessKeyDetails": {
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      }
+    },
+    "service": {
+      "eventFirstSeen": "2026-09-30T06:20:10Z",
+      "eventLastSeen": "2026-09-30T06:22:10Z",
+      "action": {
+        "awsApiCallAction": {
+          "remoteIpDetails": {
+            "ipAddressV4": "203.0.113.200",
+            "country": {
+              "countryName": "Nigeria"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "CryptoCurrency:EC2/BitcoinTool.B",
+    "severity": 8.5,
+    "title": "EC2 instances communicating with a cryptocurrency mining pool.",
+    "createdAt": "2026-09-30T07:10:00Z",
+    "resource": {
+      "accessKeyDetails": {
+        "userName": "support-svc",
+        "accessKeyId": "AKIAEXAMPLEPERSIST01"
+      }
+    },
+    "service": {
+      "eventFirstSeen": "2026-09-30T06:50:00Z",
+      "eventLastSeen": "2026-09-30T14:50:00Z",
+      "action": {
+        "awsApiCallAction": {
+          "remoteIpDetails": {
+            "ipAddressV4": "203.0.113.77",
+            "country": {
+              "countryName": "Nigeria"
+            }
+          }
+        }
+      }
+    }
+  }
+]

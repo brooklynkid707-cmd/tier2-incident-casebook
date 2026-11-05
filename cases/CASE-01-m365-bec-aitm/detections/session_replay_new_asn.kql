@@ -1,0 +1,18 @@
+// CASE-01 detection 2 - stolen-session replay (AiTM).
+// Fires when the same Entra sign-in session id is seen from more than one country
+// and the risky sign-in has ConditionalAccessStatus "notApplied" (MFA satisfied by
+// a replayed token claim). This is the signal that distinguishes a stolen session
+// cookie from a normal interactive sign-in.
+//
+// Data source: Entra ID SigninLogs.
+let sessionCountries =
+    SigninLogs
+    | where ResultType == 0
+    | summarize Countries = make_set(Location), IPs = make_set(IPAddress) by SessionId
+    | where array_length(Countries) > 1;
+SigninLogs
+| where ResultType == 0
+| where ConditionalAccessStatus == "notApplied"
+| join kind=inner sessionCountries on SessionId
+| project TimeGenerated, UserPrincipalName, IPAddress, SessionId,
+          ConditionalAccessStatus, RiskLevelDuringSignIn, Countries, IPs

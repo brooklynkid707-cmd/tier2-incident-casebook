@@ -1,0 +1,242 @@
+[
+  {
+    "createdDateTime": "2026-10-19T07:58:12Z",
+    "userPrincipalName": "mrivera@northwind.example",
+    "ipAddress": "198.51.100.5",
+    "sessionId": "s-mri-7788",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T08:05:40Z",
+    "userPrincipalName": "dkhan@northwind.example",
+    "ipAddress": "198.51.100.8",
+    "sessionId": "s-dkh-2211",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T08:12:03Z",
+    "userPrincipalName": "jlee@northwind.example",
+    "ipAddress": "198.51.100.5",
+    "sessionId": "s-jle-5566",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T08:20:55Z",
+    "userPrincipalName": "swright@northwind.example",
+    "ipAddress": "198.51.100.5",
+    "sessionId": "s-swr-3344",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T08:31:10Z",
+    "userPrincipalName": "tosei@northwind.example",
+    "ipAddress": "198.51.100.8",
+    "sessionId": "s-tos-9900",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T09:02:00Z",
+    "userPrincipalName": "pkoirala@northwind.example",
+    "ipAddress": "192.0.2.40",
+    "sessionId": "s-pko-6621",
+    "autonomousSystemNumber": 64520,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "DE",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T09:14:00Z",
+    "userPrincipalName": "swright@northwind.example",
+    "ipAddress": "198.51.100.5",
+    "sessionId": "s-swr-3345",
+    "autonomousSystemNumber": 64500,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "singleFactorAuthentication",
+    "conditionalAccessStatus": "success",
+    "riskLevelDuringSignIn": "none",
+    "location": {
+      "countryOrRegion": "US",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Edge 120",
+      "operatingSystem": "Windows 10"
+    },
+    "status": {
+      "errorCode": 50126,
+      "failureReason": "Invalid credentials"
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T09:48:33Z",
+    "userPrincipalName": "mrivera@northwind.example",
+    "ipAddress": "203.0.113.66",
+    "sessionId": "s-mri-7788",
+    "autonomousSystemNumber": 64510,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "notApplied",
+    "riskLevelDuringSignIn": "high",
+    "location": {
+      "countryOrRegion": "NG",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Chrome 118",
+      "operatingSystem": "Linux"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T10:11:27Z",
+    "userPrincipalName": "dkhan@northwind.example",
+    "ipAddress": "203.0.113.91",
+    "sessionId": "s-dkh-2211",
+    "autonomousSystemNumber": 64510,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "notApplied",
+    "riskLevelDuringSignIn": "high",
+    "location": {
+      "countryOrRegion": "NG",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Chrome 118",
+      "operatingSystem": "Linux"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  },
+  {
+    "createdDateTime": "2026-10-19T12:40:09Z",
+    "userPrincipalName": "mrivera@northwind.example",
+    "ipAddress": "203.0.113.66",
+    "sessionId": "s-mri-7788",
+    "autonomousSystemNumber": 64510,
+    "appDisplayName": "Office 365 Exchange Online",
+    "clientAppUsed": "Browser",
+    "authenticationRequirement": "multiFactorAuthentication",
+    "conditionalAccessStatus": "notApplied",
+    "riskLevelDuringSignIn": "high",
+    "location": {
+      "countryOrRegion": "NG",
+      "city": ""
+    },
+    "deviceDetail": {
+      "browser": "Chrome 118",
+      "operatingSystem": "Linux"
+    },
+    "status": {
+      "errorCode": 0,
+      "failureReason": ""
+    }
+  }
+]

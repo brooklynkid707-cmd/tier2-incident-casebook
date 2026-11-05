@@ -1,0 +1,36 @@
+{
+  "case_id": "CASE-02",
+  "title": "AWS leaked access key",
+  "leaked_key": "AKIAEXAMPLEDEVKEY001",
+  "first_malicious_call": "GetCallerIdentity@2026-09-30T06:14:22Z",
+  "attacker_ips": [
+    "203.0.113.200"
+  ],
+  "attacker_user_agents": [
+    "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0"
+  ],
+  "exfil_objects": [
+    "northwind-customer-exports/exports/customers_2026Q3.csv.gz",
+    "northwind-customer-exports/exports/customers_pii_full.csv.gz",
+    "northwind-customer-exports/exports/payment_tokens.json"
+  ],
+  "exfil_bytes": 141534154,
+  "persistence_artifacts": [
+    "access-key:AKIAEXAMPLEPERSIST01",
+    "iam-user:support-svc",
+    "policy:support-svc:arn:aws:iam::aws:policy/AdministratorAccess"
+  ],
+  "instances_to_terminate": [
+    "i-0ab11110examplea1",
+    "i-0ab11110exampleb2",
+    "i-0ab11110examplec3",
+    "i-0ab11110exampled4"
+  ],
+  "mining_pool_ip": "203.0.113.77",
+  "estimated_cost_usd": 783.36,
+  "anti_forensics": [
+    "DeleteTrail:failure",
+    "StopLogging:success"
+  ],
+  "ongoing": true
+}

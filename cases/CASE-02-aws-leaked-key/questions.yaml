@@ -1,0 +1,39 @@
+# CASE-02 scoping checklist. Each id is answered by casebook/analytics/case02.py.
+case_id: CASE-02
+questions:
+  - id: leaked_key
+    scope: how
+    ask: Which access key was exposed, and where?
+  - id: first_malicious_call
+    scope: when
+    ask: What was the first API call made by the attacker (eventName@eventTime)?
+  - id: attacker_ips
+    scope: who
+    ask: Every source IP that used the leaked key from outside office/CI ranges.
+  - id: attacker_user_agents
+    scope: who
+    ask: Every user agent seen from attacker IPs.
+  - id: exfil_objects
+    scope: how far
+    ask: Exactly which S3 objects did the attacker read from the customer-data bucket?
+  - id: exfil_bytes
+    scope: how far
+    ask: Total bytes transferred out by those reads.
+  - id: persistence_artifacts
+    scope: how far
+    ask: Every IAM user, access key and policy attachment the attacker created.
+  - id: instances_to_terminate
+    scope: how far
+    ask: Every EC2 instance the attacker launched.
+  - id: estimated_cost_usd
+    scope: impact
+    ask: Estimated compute cost of the mining instances (illustrative price table).
+  - id: mining_pool_ip
+    scope: how far
+    ask: The external mining-pool address the instances talked to.
+  - id: anti_forensics
+    scope: how far
+    ask: Did the attacker try to stop or delete CloudTrail, and did it work?
+  - id: ongoing
+    scope: is it over
+    ask: Does the attacker still hold working credentials or running resources?

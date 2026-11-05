@@ -1,0 +1,206 @@
+{
+  "leaked_key": {
+    "question": "leaked_key",
+    "answer": "AKIAEXAMPLEDEVKEY001",
+    "evidence": [
+      {
+        "file": "evidence/git_exposure.json",
+        "index": 0
+      }
+    ],
+    "note": "Exposed in public repo jchen/nw-deploy-scripts (scripts/deploy.sh)."
+  },
+  "first_malicious_call": {
+    "question": "first_malicious_call",
+    "answer": "GetCallerIdentity@2026-09-30T06:14:22Z",
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 5
+      }
+    ],
+    "note": "Earliest action from an attacker IP using the leaked key."
+  },
+  "attacker_ips": {
+    "question": "attacker_ips",
+    "answer": [
+      "203.0.113.200"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 5
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 6
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 7
+      }
+    ],
+    "note": "Source IPs using the leaked key from outside office/CI ranges."
+  },
+  "attacker_user_agents": {
+    "question": "attacker_user_agents",
+    "answer": [
+      "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 5
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 6
+      }
+    ],
+    "note": "User-agent strings seen from attacker IPs."
+  },
+  "exfil_objects": {
+    "question": "exfil_objects",
+    "answer": [
+      "northwind-customer-exports/exports/customers_2026Q3.csv.gz",
+      "northwind-customer-exports/exports/customers_pii_full.csv.gz",
+      "northwind-customer-exports/exports/payment_tokens.json"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 11
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 12
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 13
+      }
+    ],
+    "note": "Objects read from the customer-data bucket by the attacker."
+  },
+  "exfil_bytes": {
+    "question": "exfil_bytes",
+    "answer": 141534154,
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 11
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 12
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 13
+      }
+    ],
+    "note": "Sum of bytesTransferredOut for attacker GetObject calls."
+  },
+  "persistence_artifacts": {
+    "question": "persistence_artifacts",
+    "answer": [
+      "access-key:AKIAEXAMPLEPERSIST01",
+      "iam-user:support-svc",
+      "policy:support-svc:arn:aws:iam::aws:policy/AdministratorAccess"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 15
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 16
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 17
+      }
+    ],
+    "note": "IAM objects the attacker created/attached; all must be removed."
+  },
+  "instances_to_terminate": {
+    "question": "instances_to_terminate",
+    "answer": [
+      "i-0ab11110examplea1",
+      "i-0ab11110exampleb2",
+      "i-0ab11110examplec3",
+      "i-0ab11110exampled4"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 18
+      }
+    ],
+    "note": "GPU instances launched for mining (p3.16xlarge)."
+  },
+  "estimated_cost_usd": {
+    "question": "estimated_cost_usd",
+    "answer": 783.36,
+    "evidence": [
+      {
+        "file": "evidence/guardduty.json",
+        "index": 2
+      }
+    ],
+    "note": "4 x p3.16xlarge x 8h at the illustrative price $24.48/h."
+  },
+  "mining_pool_ip": {
+    "question": "mining_pool_ip",
+    "answer": "203.0.113.77",
+    "evidence": [
+      {
+        "file": "evidence/guardduty.json",
+        "index": 2
+      }
+    ],
+    "note": "Mining-pool IP from the GuardDuty crypto finding."
+  },
+  "anti_forensics": {
+    "question": "anti_forensics",
+    "answer": [
+      "DeleteTrail:failure",
+      "StopLogging:success"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 19
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 20
+      }
+    ],
+    "note": "Logging-tamper attempts; DeleteTrail denied by IAM."
+  },
+  "ongoing": {
+    "question": "ongoing",
+    "answer": true,
+    "evidence": [
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 15
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 16
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 17
+      },
+      {
+        "file": "evidence/cloudtrail.json",
+        "index": 18
+      }
+    ],
+    "note": "Not over: rogue IAM credentials and running instances remain."
+  }
+}

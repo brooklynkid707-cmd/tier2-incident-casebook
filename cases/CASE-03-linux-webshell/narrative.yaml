@@ -1,0 +1,61 @@
+# Human-judgment parts of the CASE-03 report. Factual findings are computed by
+# casebook/analytics/case03.py; this file supplies the analyst's reasoning only.
+case_id: CASE-03
+classification: TLP:AMBER
+severity: HIGH
+incident_type: Web server compromise via unrestricted file upload
+lead_analyst: JP Scirica (Tier 2 lab exercise)
+detection_source: Outbound netflow to a mining-pool port
+
+ticket_correction: >
+  The Tier 1 ticket guessed an SSH brute force and suggested app02 was also
+  compromised. The investigation shows the entry point was an unrestricted file
+  upload on web01 that dropped a web shell - not SSH. The SSH failures on app02
+  were the attacker attempting lateral movement FROM web01, and those attempts
+  failed (no Accepted line on app02 for 10.0.10.5), so app02 was targeted but is
+  not compromised.
+
+business_impact: >
+  A public-facing customer portal host was fully compromised to root and used for
+  crypto-mining, degrading service and incurring resource cost. The attacker read
+  /etc/passwd and installed persistence, so the host must be treated as untrusted
+  and rebuilt. No evidence of customer-data access on this host, and the one
+  attempt to pivot deeper into the internal network failed.
+
+containment:
+  - action: Network-isolate web01 immediately (egress block + pull from the LB pool).
+    rationale: Stops mining traffic and any further pivot while preserving the host for forensics.
+    tradeoff: >
+      Isolating vs. powering off: isolation preserves volatile memory and running
+      state for forensics, power-off guarantees the miner stops but destroys that
+      evidence. Isolation is preferred here because the second host was not reached.
+  - action: Block outbound to the mining pool (203.0.113.77:3333) at the firewall.
+    rationale: Defence in depth in case isolation is lifted early.
+    tradeoff: None.
+  - action: Remove the web shell, cron job, dropped miner and the attacker's authorized_keys entry.
+    rationale: These are the persistence set; all must go together or the host reinfects.
+    tradeoff: Capture file hashes and the cron/key contents for the report before deletion.
+  - action: Do NOT reset app02 SSH blindly; confirm first that no Accepted login occurred.
+    rationale: The ticket's app02 assumption is wrong; unnecessary resets waste time and trust.
+    tradeoff: Still rotate the deploy key that was abused, since it was added by the attacker.
+
+recovery:
+  - Rebuild web01 from a known-good image; do not try to clean in place (root compromise).
+  - Fix the upload endpoint: validate content type, store outside the web root, deny exec.
+  - Remove the sudoers entry that let www-data run a binary as root.
+  - Rotate the deploy SSH key and audit authorized_keys across the fleet.
+  - Restore data from backup taken before 2026-10-19 06:00 UTC.
+
+lessons_learned:
+  - Unrestricted upload + executable web root is the whole kill chain's foundation.
+  - A service account with any sudo-as-root entry is a privilege-escalation primitive.
+  - Prove lateral movement failed from the TARGET host's logs, not the source host's intent.
+  - Netflow to a mining port is a good trailing indicator but a late one; catch the upload earlier.
+
+detection_gaps:
+  - gap: No alert on a new executable file appearing under an uploads directory.
+    rule: detections/webshell_upload.sigma.yml
+  - gap: No auditd rule flagging a web-service account invoking sudo.
+    rule: detections/www_data_sudo.auditd.rules
+  - gap: No alert on a request to a /uploads/ path carrying a cmd= parameter.
+    rule: detections/webshell_cmd_param.sigma.yml

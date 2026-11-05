@@ -1,0 +1,27 @@
+{
+  "case_id": "CASE-03",
+  "title": "Linux web server compromise",
+  "initial_access_request": "POST /app/upload.php",
+  "web_shell_path": "/var/www/html/uploads/inv_8842.php",
+  "web_shell_url": "/uploads/inv_8842.php",
+  "attacker_ips": [
+    "203.0.113.113"
+  ],
+  "commands_run": [
+    "id",
+    "uname -a",
+    "whoami",
+    "cat /etc/passwd"
+  ],
+  "privesc": "sudo /usr/bin/tar by www-data",
+  "persistence_artifacts": [
+    "authorized_keys:/root/.ssh/authorized_keys",
+    "cron:/tmp/.sysupd/kworkerd",
+    "file:/tmp/.sysupd/kworkerd"
+  ],
+  "c2_pool": "203.0.113.77:3333",
+  "lateral_movement_target": "10.0.10.9",
+  "lateral_movement_succeeded": false,
+  "log_tampering": "truncate -s0 /var/log/nginx/access.log",
+  "ongoing": true
+}

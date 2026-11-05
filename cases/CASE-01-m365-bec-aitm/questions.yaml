@@ -1,0 +1,30 @@
+# CASE-01 scoping checklist. Each id is answered by casebook/analytics/case01.py.
+case_id: CASE-01
+questions:
+  - id: phishing_host
+    scope: how
+    ask: Which host served the AiTM phishing page, and how was the lure delivered?
+  - id: compromised_users
+    scope: who
+    ask: Which accounts did the attacker actually sign in to?
+  - id: clicked_not_compromised
+    scope: who
+    ask: Which users clicked the link but show no attacker sign-in (rule them out explicitly)?
+  - id: attacker_ips
+    scope: who
+    ask: Every source IP the attacker used against the tenant.
+  - id: malicious_inbox_rules
+    scope: how far
+    ask: Every inbox rule created or changed by the attacker (mailbox:rule name).
+  - id: mailboxes_accessed_by_attacker
+    scope: how far
+    ask: Every mailbox the attacker read (MailItemsAccessed from attacker IPs).
+  - id: fraudulent_emails_sent
+    scope: how far
+    ask: Every message sent by the attacker (recipient:subject).
+  - id: illicit_oauth_consents
+    scope: how far
+    ask: Any OAuth application consent granted from an attacker session.
+  - id: ongoing
+    scope: is it over
+    ask: Does the attacker still have access that a password reset alone would not remove?

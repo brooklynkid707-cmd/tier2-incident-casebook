@@ -1,0 +1,9 @@
+# CASE-03 auditd rule - flag any execution of sudo by the web-service account.
+# Load with: auditctl -R www_data_sudo.auditd.rules  (or drop in /etc/audit/rules.d/)
+# uid 33 is www-data on Debian/Ubuntu. The web tier must never call sudo; any hit is
+# an incident. Key "webshell_privesc" makes it easy to search: ausearch -k webshell_privesc
+-a always,exit -F arch=b64 -F euid=0 -F uid=33 -S execve -F exe=/usr/bin/sudo -k webshell_privesc
+-a always,exit -F arch=b32 -F euid=0 -F uid=33 -S execve -F exe=/usr/bin/sudo -k webshell_privesc
+
+# Also watch for new files appearing in the web uploads directory (web shell drop).
+-w /var/www/html/uploads/ -p wa -k webshell_upload

@@ -1,0 +1,27 @@
+title: Web service account invoked sudo
+id: 4f8b21c9-web3-4d55-9a71-casebook0302
+status: experimental
+description: >
+  A web-service account (www-data) should never run sudo. This fires on any auditd
+  EXECVE of /usr/bin/sudo by uid 33, which in CASE-03 was the privilege-escalation
+  step from www-data to root via a sudoers misconfiguration.
+logsource:
+  product: linux
+  service: auditd
+# Evaluated by casebook.sigma against normalised auditd events. Fields used:
+#   actor, exe
+detection:
+  selection:
+    actor: 'www-data'
+    exe: '/usr/bin/sudo'
+  condition: selection
+fields:
+  - actor
+  - command
+  - exe
+falsepositives:
+  - A deliberately configured maintenance task running sudo as www-data (should not exist).
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003

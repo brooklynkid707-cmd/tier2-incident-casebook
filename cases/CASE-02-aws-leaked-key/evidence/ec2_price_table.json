@@ -1,0 +1,10 @@
+{
+  "_note": "ILLUSTRATIVE on-demand prices (USD/hour), synthetic, not current AWS pricing.",
+  "region": "ap-south-1",
+  "prices_usd_per_hour": {
+    "p3.2xlarge": 3.06,
+    "p3.8xlarge": 12.24,
+    "p3.16xlarge": 24.48,
+    "g5.12xlarge": 5.672
+  }
+}

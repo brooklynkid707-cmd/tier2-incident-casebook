@@ -1,0 +1,10 @@
+Oct 19 05:10:01 web01 sshd[1011]: Accepted publickey for svc-admin from 10.0.10.2 port 51022 ssh2: ED25519 SHA256:abc
+Oct 19 05:10:01 web01 systemd-logind[800]: New session 41 of user svc-admin.
+Oct 19 06:20:00 web01 sshd[2201]: Accepted publickey for deploy from 203.0.113.113 port 44112 ssh2: RSA SHA256:evilkey
+Oct 19 06:40:00 app02 sshd[3301]: Failed password for root from 10.0.10.5 port 49880 ssh2
+Oct 19 06:40:01 app02 sshd[3301]: Failed password for root from 10.0.10.5 port 49881 ssh2
+Oct 19 06:40:02 app02 sshd[3301]: Failed password for root from 10.0.10.5 port 49882 ssh2
+Oct 19 06:40:12 app02 sshd[3301]: Connection closed by authenticating user root 10.0.10.5 port 49883 [preauth]
+Oct 19 07:00:00 web01 sshd[2400]: Failed password for svc-admin from 10.0.10.2 port 51044 ssh2
+Oct 19 07:00:05 web01 sshd[2400]: Accepted publickey for svc-admin from 10.0.10.2 port 51045 ssh2: ED25519 SHA256:abc
+Oct 19 06:15:00 web01 sudo:  www-data : TTY=unknown ; PWD=/var/www/html/uploads ; USER=root ; COMMAND=/usr/bin/tar [args-redacted]

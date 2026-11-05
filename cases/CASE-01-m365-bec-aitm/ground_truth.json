@@ -1,0 +1,33 @@
+{
+  "case_id": "CASE-01",
+  "title": "Microsoft 365 business email compromise via AiTM phishing",
+  "compromised_users": [
+    "dkhan@northwind.example",
+    "mrivera@northwind.example"
+  ],
+  "clicked_not_compromised": [
+    "jlee@northwind.example",
+    "swright@northwind.example",
+    "tosei@northwind.example"
+  ],
+  "attacker_ips": [
+    "203.0.113.66",
+    "203.0.113.91"
+  ],
+  "malicious_inbox_rules": [
+    "dkhan@northwind.example:RSS",
+    "mrivera@northwind.example:."
+  ],
+  "mailboxes_accessed_by_attacker": [
+    "dkhan@northwind.example",
+    "mrivera@northwind.example"
+  ],
+  "fraudulent_emails_sent": [
+    "ap@globex-vendor.example:Updated remittance details - account change"
+  ],
+  "illicit_oauth_consents": [
+    "MailSync Pro"
+  ],
+  "phishing_host": "account-verify.northwind-sso.example",
+  "ongoing": true
+}

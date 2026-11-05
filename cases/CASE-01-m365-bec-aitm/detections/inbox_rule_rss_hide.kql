@@ -1,0 +1,23 @@
+// CASE-01 detection 1 - hidden BEC inbox rule.
+// Fires when a mailbox rule moves finance-keyword mail into RSS Feeds and/or marks
+// it read - the classic adversary mail-hiding rule. Written from the lesson that we
+// had no alert on this in CASE-01.
+//
+// Data source: Microsoft 365 Unified Audit Log (CloudAppEvents / OfficeActivity).
+// Tested shape: see casebook/analytics parsing of ual.json.
+OfficeActivity
+| where Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend Params = parse_json(Parameters)
+| mv-apply p = Params on (
+    extend pname = tostring(p.Name), pvalue = tostring(p.Value)
+    | summarize bag = make_bag(pack(pname, pvalue))
+  )
+| extend MoveTo = tostring(bag["MoveToFolder"]),
+         Body   = tolower(tostring(bag["BodyContainsWords"])),
+         MarkRead = tostring(bag["MarkAsRead"])
+| where MoveTo == "RSS Feeds"
+      or (MarkRead == "True"
+          and (Body has "invoice" or Body has "payment" or Body has "wire"
+               or Body has "bank" or Body has "remittance"))
+| project TimeGenerated, UserId, ClientIP, RuleName = tostring(bag["Name"]),
+          MoveTo, Body, MarkRead

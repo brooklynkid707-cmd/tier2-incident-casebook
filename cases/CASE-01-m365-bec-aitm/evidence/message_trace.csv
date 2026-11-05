@@ -1,0 +1,9 @@
+Received,SenderAddress,RecipientAddress,Subject,Status,FromIP,MessageId
+2026-10-19T07:40:00Z,docs@northwind-sso.example,mrivera@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-mrivera@northwind-sso.example>
+2026-10-19T07:40:02Z,docs@northwind-sso.example,dkhan@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-dkhan@northwind-sso.example>
+2026-10-19T07:40:04Z,docs@northwind-sso.example,jlee@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-jlee@northwind-sso.example>
+2026-10-19T07:40:06Z,docs@northwind-sso.example,swright@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-swright@northwind-sso.example>
+2026-10-19T07:40:08Z,docs@northwind-sso.example,tosei@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-tosei@northwind-sso.example>
+2026-10-19T07:40:10Z,docs@northwind-sso.example,agomez@northwind.example,Review: shared finance document pending your approval,Delivered,203.0.113.66,<lure-agomez@northwind-sso.example>
+2026-10-19T08:50:00Z,payroll@corp.example,swright@northwind.example,October payslip,Delivered,198.51.100.5,<pay-1@corp.example>
+2026-10-19T10:28:46Z,mrivera@northwind.example,ap@globex-vendor.example,Updated remittance details - account change,Delivered,203.0.113.66,<bec-vendor-1@northwind.example>

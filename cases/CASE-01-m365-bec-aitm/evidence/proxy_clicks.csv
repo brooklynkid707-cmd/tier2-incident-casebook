@@ -1,0 +1,11 @@
+ts,user,src_ip,url,action,category,bytes
+2026-10-19T07:45:10Z,mrivera,10.20.5.31,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,2048
+2026-10-19T07:45:40Z,mrivera,10.20.5.31,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,760
+2026-10-19T07:47:02Z,dkhan,10.20.5.44,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,2048
+2026-10-19T07:47:33Z,dkhan,10.20.5.44,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,760
+2026-10-19T07:50:21Z,jlee,10.20.5.52,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,2048
+2026-10-19T07:55:48Z,swright,10.20.5.60,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,2048
+2026-10-19T08:03:17Z,tosei,10.20.6.12,https://account-verify.northwind-sso.example/auth/logon?id=NW8841,allow,newly-registered,2048
+2026-10-19T08:10:00Z,agomez,10.20.5.80,https://login.microsoftonline.com/common/oauth2,allow,business,1500
+2026-10-19T08:12:00Z,pkoirala,10.20.9.9,https://news.example/finance,allow,news,3200
+2026-10-19T08:30:00Z,jlee,10.20.5.52,https://sharepoint.northwind.example/sites/finance,allow,business,4100

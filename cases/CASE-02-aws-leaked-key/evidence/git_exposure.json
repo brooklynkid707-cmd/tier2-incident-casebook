@@ -1,0 +1,13 @@
+[
+  {
+    "committed_at": "2026-09-27T22:14:00Z",
+    "author": "jchen",
+    "repo": "jchen/nw-deploy-scripts",
+    "visibility": "public",
+    "file_path": "scripts/deploy.sh",
+    "secret_type": "aws_access_key_id",
+    "exposed_value": "AKIAEXAMPLEDEVKEY001",
+    "commit": "a1b2c3d4e5f6",
+    "detected_by": "github-secret-scanning"
+  }
+]

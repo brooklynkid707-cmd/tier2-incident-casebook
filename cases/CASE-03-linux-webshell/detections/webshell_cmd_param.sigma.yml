@@ -1,0 +1,30 @@
+title: Web request to an uploads path carrying a command parameter
+id: 9d1a77e2-web3-4c22-8f30-casebook0301
+status: experimental
+description: >
+  Detects a GET to a file under an uploads directory that carries a cmd= query
+  parameter - the way the CASE-03 attacker drove the dropped web shell. Normal
+  application traffic never passes a cmd= parameter to an uploaded file.
+logsource:
+  category: webserver
+# Evaluated by casebook.sigma against normalised weblog events. Fields used:
+#   method, target (request path+query)
+detection:
+  selection:
+    method: GET
+    target|contains: '/uploads/'
+  has_cmd:
+    target|contains: 'cmd='
+  condition: selection and has_cmd
+fields:
+  - src_ip
+  - target
+  - status
+falsepositives:
+  - A legitimate app that genuinely serves user content with a cmd parameter (rare; allowlist it).
+level: critical
+tags:
+  - attack.persistence
+  - attack.t1505.003
+  - attack.execution
+  - attack.t1059.004

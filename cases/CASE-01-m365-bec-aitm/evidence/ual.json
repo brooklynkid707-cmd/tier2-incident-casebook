@@ -1,0 +1,279 @@
+[
+  {
+    "CreationTime": "2026-10-19T08:40:00Z",
+    "Operation": "New-InboxRule",
+    "UserId": "jlee@northwind.example",
+    "ClientIP": "198.51.100.5",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T08:40:00Z",
+      "Operation": "New-InboxRule",
+      "UserId": "jlee@northwind.example",
+      "ClientIP": "198.51.100.5",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "Name",
+          "Value": "Newsletters"
+        },
+        {
+          "Name": "SubjectContainsWords",
+          "Value": "newsletter;digest"
+        },
+        {
+          "Name": "MoveToFolder",
+          "Value": "News"
+        },
+        {
+          "Name": "MarkAsRead",
+          "Value": "False"
+        }
+      ],
+      "MailboxOwnerUPN": "jlee@northwind.example"
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T09:52:10Z",
+    "Operation": "New-InboxRule",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T09:52:10Z",
+      "Operation": "New-InboxRule",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "Name",
+          "Value": "."
+        },
+        {
+          "Name": "BodyContainsWords",
+          "Value": "invoice;payment;wire;bank;remittance"
+        },
+        {
+          "Name": "MoveToFolder",
+          "Value": "RSS Feeds"
+        },
+        {
+          "Name": "MarkAsRead",
+          "Value": "True"
+        },
+        {
+          "Name": "StopProcessingRules",
+          "Value": "True"
+        }
+      ],
+      "MailboxOwnerUPN": "mrivera@northwind.example"
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T09:54:00Z",
+    "Operation": "MailItemsAccessed",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T09:54:00Z",
+      "Operation": "MailItemsAccessed",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "MailboxOwnerUPN": "mrivera@northwind.example",
+      "Folders": [
+        "Inbox",
+        "Sent Items",
+        "Finance"
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T09:58:30Z",
+    "Operation": "MailItemsAccessed",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T09:58:30Z",
+      "Operation": "MailItemsAccessed",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "MailboxOwnerUPN": "mrivera@northwind.example",
+      "Folders": [
+        "Inbox",
+        "Sent Items",
+        "Finance"
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T12:41:00Z",
+    "Operation": "MailItemsAccessed",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T12:41:00Z",
+      "Operation": "MailItemsAccessed",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "MailboxOwnerUPN": "mrivera@northwind.example",
+      "Folders": [
+        "Inbox",
+        "Sent Items",
+        "Finance"
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T10:05:00Z",
+    "Operation": "MailItemsAccessed",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "198.51.100.5",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T10:05:00Z",
+      "Operation": "MailItemsAccessed",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "198.51.100.5",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "MailboxOwnerUPN": "mrivera@northwind.example",
+      "Folders": [
+        "Inbox"
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T10:13:40Z",
+    "Operation": "New-InboxRule",
+    "UserId": "dkhan@northwind.example",
+    "ClientIP": "203.0.113.91",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T10:13:40Z",
+      "Operation": "New-InboxRule",
+      "UserId": "dkhan@northwind.example",
+      "ClientIP": "203.0.113.91",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "Name",
+          "Value": "RSS"
+        },
+        {
+          "Name": "BodyContainsWords",
+          "Value": "invoice;payment;wire"
+        },
+        {
+          "Name": "MoveToFolder",
+          "Value": "RSS Feeds"
+        },
+        {
+          "Name": "MarkAsRead",
+          "Value": "True"
+        }
+      ],
+      "MailboxOwnerUPN": "dkhan@northwind.example"
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T10:16:00Z",
+    "Operation": "MailItemsAccessed",
+    "UserId": "dkhan@northwind.example",
+    "ClientIP": "203.0.113.91",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T10:16:00Z",
+      "Operation": "MailItemsAccessed",
+      "UserId": "dkhan@northwind.example",
+      "ClientIP": "203.0.113.91",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "MailboxOwnerUPN": "dkhan@northwind.example",
+      "Folders": [
+        "Inbox",
+        "Finance"
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T10:22:00Z",
+    "Operation": "Consent to application",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T10:22:00Z",
+      "Operation": "Consent to application",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "AppDisplayName",
+          "Value": "MailSync Pro"
+        },
+        {
+          "Name": "ConsentType",
+          "Value": "Principal"
+        }
+      ]
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T10:28:45Z",
+    "Operation": "Send",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "203.0.113.66",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T10:28:45Z",
+      "Operation": "Send",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "203.0.113.66",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "Subject",
+          "Value": "Updated remittance details - account change"
+        }
+      ],
+      "MailboxOwnerUPN": "mrivera@northwind.example"
+    }
+  },
+  {
+    "CreationTime": "2026-10-19T11:30:00Z",
+    "Operation": "Send",
+    "UserId": "mrivera@northwind.example",
+    "ClientIP": "198.51.100.5",
+    "Workload": "Exchange",
+    "AuditData": {
+      "CreationTime": "2026-10-19T11:30:00Z",
+      "Operation": "Send",
+      "UserId": "mrivera@northwind.example",
+      "ClientIP": "198.51.100.5",
+      "ResultStatus": "Succeeded",
+      "Workload": "Exchange",
+      "Parameters": [
+        {
+          "Name": "Subject",
+          "Value": "Re: Q3 close checklist"
+        }
+      ],
+      "MailboxOwnerUPN": "mrivera@northwind.example"
+    }
+  }
+]

@@ -1,0 +1,403 @@
+{
+  "Records": [
+    {
+      "eventTime": "2026-09-30T05:30:00Z",
+      "eventName": "GetCallerIdentity",
+      "eventSource": "sts.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "aws-cli/2.15.0 Python/3.11.6 Darwin/22.6.0 exec-env/CLI",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T05:31:10Z",
+      "eventName": "ListBuckets",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "aws-cli/2.15.0 Python/3.11.6 Darwin/22.6.0 exec-env/CLI",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T05:32:40Z",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "aws-cli/2.15.0 Python/3.11.6 Darwin/22.6.0 exec-env/CLI",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-build-artifacts",
+        "key": "ci/app-1.2.3.tar.gz"
+      },
+      "additionalEventData": {
+        "bytesTransferredOut": 10244
+      }
+    },
+    {
+      "eventTime": "2026-09-30T05:45:00Z",
+      "eventName": "AssumeRole",
+      "eventSource": "sts.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "aws-sdk-go/1.44.300 (go1.20; linux; amd64)",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "ci-deployer",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001",
+        "arn": "arn:aws:iam::111122223333:role/ci-deployer"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T05:46:00Z",
+      "eventName": "PutObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "aws-sdk-go/1.44.300 (go1.20; linux; amd64)",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "ci-deployer",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-build-artifacts",
+        "key": "releases/app-1.2.3/app.js"
+      },
+      "additionalEventData": {
+        "bytesTransferredIn": 88211
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:14:22Z",
+      "eventName": "GetCallerIdentity",
+      "eventSource": "sts.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T06:15:05Z",
+      "eventName": "ListBuckets",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T06:15:40Z",
+      "eventName": "ListUsers",
+      "eventSource": "iam.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventTime": "2026-09-30T06:16:02Z",
+      "eventName": "DescribeInstances",
+      "eventSource": "ec2.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "errorCode": "Client.UnauthorizedOperation",
+      "errorMessage": "You are not authorized to perform this operation"
+    },
+    {
+      "eventTime": "2026-09-30T06:16:55Z",
+      "eventName": "GetBucketAcl",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-customer-exports"
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:17:30Z",
+      "eventName": "ListObjects",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-customer-exports"
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:20:10Z",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-customer-exports",
+        "key": "exports/customers_2026Q3.csv.gz"
+      },
+      "additionalEventData": {
+        "bytesTransferredOut": 48213990
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:21:10Z",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-customer-exports",
+        "key": "exports/customers_pii_full.csv.gz"
+      },
+      "additionalEventData": {
+        "bytesTransferredOut": 91500120
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:22:10Z",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "northwind-customer-exports",
+        "key": "exports/payment_tokens.json"
+      },
+      "additionalEventData": {
+        "bytesTransferredOut": 1820044
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:24:00Z",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "requestParameters": {
+        "bucketName": "northwind-hr-private",
+        "key": "salaries.xlsx"
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:30:00Z",
+      "eventName": "CreateUser",
+      "eventSource": "iam.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "userName": "support-svc"
+      },
+      "responseElements": {
+        "user": {
+          "userName": "support-svc",
+          "userId": "AIDAEXAMPLESUPPORT01"
+        }
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:30:30Z",
+      "eventName": "CreateAccessKey",
+      "eventSource": "iam.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "userName": "support-svc"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "support-svc",
+          "accessKeyId": "AKIAEXAMPLEPERSIST01",
+          "status": "Active"
+        }
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:31:10Z",
+      "eventName": "AttachUserPolicy",
+      "eventSource": "iam.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "userName": "support-svc",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    },
+    {
+      "eventTime": "2026-09-30T06:50:00Z",
+      "eventName": "RunInstances",
+      "eventSource": "ec2.amazonaws.com",
+      "awsRegion": "ap-south-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "instanceType": "p3.16xlarge",
+        "minCount": 4,
+        "maxCount": 4,
+        "imageId": "ami-0exampleminer01"
+      },
+      "responseElements": {
+        "instancesSet": {
+          "items": [
+            {
+              "instanceId": "i-0ab11110examplea1"
+            },
+            {
+              "instanceId": "i-0ab11110exampleb2"
+            },
+            {
+              "instanceId": "i-0ab11110examplec3"
+            },
+            {
+              "instanceId": "i-0ab11110exampled4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eventTime": "2026-09-30T07:05:00Z",
+      "eventName": "StopLogging",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "name": "arn:aws:cloudtrail:us-east-1:111122223333:trail/org-trail"
+      }
+    },
+    {
+      "eventTime": "2026-09-30T07:05:30Z",
+      "eventName": "DeleteTrail",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.200",
+      "userAgent": "Boto3/1.26.0 Python/3.9.2 Linux/5.4.0 Botocore/1.29.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dev-jchen",
+        "accessKeyId": "AKIAEXAMPLEDEVKEY001"
+      },
+      "recipientAccountId": "111122223333",
+      "errorCode": "AccessDenied",
+      "errorMessage": "not authorized to perform: cloudtrail:DeleteTrail",
+      "requestParameters": {
+        "name": "arn:aws:cloudtrail:us-east-1:111122223333:trail/org-trail"
+      }
+    }
+  ]
+}

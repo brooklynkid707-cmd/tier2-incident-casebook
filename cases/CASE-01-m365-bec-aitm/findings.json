@@ -1,0 +1,169 @@
+{
+  "attacker_ips": {
+    "question": "attacker_ips",
+    "answer": [
+      "203.0.113.66",
+      "203.0.113.91"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 7
+      },
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 8
+      },
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 9
+      }
+    ],
+    "note": "Foreign sign-ins replaying a session cookie first seen from a corporate IP."
+  },
+  "compromised_users": {
+    "question": "compromised_users",
+    "answer": [
+      "dkhan@northwind.example",
+      "mrivera@northwind.example"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 7
+      },
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 8
+      },
+      {
+        "file": "evidence/entra_signin.json",
+        "index": 9
+      }
+    ],
+    "note": "Accounts with a successful sign-in from an attacker IP."
+  },
+  "phishing_host": {
+    "question": "phishing_host",
+    "answer": "account-verify.northwind-sso.example",
+    "evidence": [
+      {
+        "file": "evidence/message_trace.csv",
+        "index": 0
+      }
+    ],
+    "note": "Clicked host under the lure sender domain northwind-sso.example."
+  },
+  "clicked_not_compromised": {
+    "question": "clicked_not_compromised",
+    "answer": [
+      "jlee@northwind.example",
+      "swright@northwind.example",
+      "tosei@northwind.example"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/proxy_clicks.csv",
+        "index": 4
+      },
+      {
+        "file": "evidence/proxy_clicks.csv",
+        "index": 5
+      },
+      {
+        "file": "evidence/proxy_clicks.csv",
+        "index": 6
+      }
+    ],
+    "note": "Users who opened the AiTM link but show no attacker sign-in (not compromised)."
+  },
+  "malicious_inbox_rules": {
+    "question": "malicious_inbox_rules",
+    "answer": [
+      "dkhan@northwind.example:RSS",
+      "mrivera@northwind.example:."
+    ],
+    "evidence": [
+      {
+        "file": "evidence/ual.json",
+        "index": 1
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 6
+      }
+    ],
+    "note": "Inbox rules created from an attacker IP (hide finance mail in RSS Feeds)."
+  },
+  "mailboxes_accessed_by_attacker": {
+    "question": "mailboxes_accessed_by_attacker",
+    "answer": [
+      "dkhan@northwind.example",
+      "mrivera@northwind.example"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/ual.json",
+        "index": 2
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 3
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 4
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 7
+      }
+    ],
+    "note": "Mailboxes with MailItemsAccessed from an attacker IP."
+  },
+  "fraudulent_emails_sent": {
+    "question": "fraudulent_emails_sent",
+    "answer": [
+      "ap@globex-vendor.example:Updated remittance details - account change"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/ual.json",
+        "index": 9
+      }
+    ],
+    "note": "Messages sent from the mailbox while controlled from an attacker IP."
+  },
+  "illicit_oauth_consents": {
+    "question": "illicit_oauth_consents",
+    "answer": [
+      "MailSync Pro"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/ual.json",
+        "index": 8
+      }
+    ],
+    "note": "OAuth application grants made from an attacker IP (token persistence)."
+  },
+  "ongoing": {
+    "question": "ongoing",
+    "answer": true,
+    "evidence": [
+      {
+        "file": "evidence/ual.json",
+        "index": 1
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 6
+      },
+      {
+        "file": "evidence/ual.json",
+        "index": 8
+      }
+    ],
+    "note": "Not over: inbox rules and OAuth grant persist beyond a credential reset."
+  }
+}

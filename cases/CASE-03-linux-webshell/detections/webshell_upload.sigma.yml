@@ -1,0 +1,26 @@
+title: New file created under the web uploads directory
+id: 2c6e90b4-web3-4e88-b012-casebook0303
+status: experimental
+description: >
+  File-integrity monitoring added a new file under the web root's uploads
+  directory. In CASE-03 this was the dropped web shell. Benign package upgrades
+  touch system binaries, not the uploads directory, so they do not match.
+logsource:
+  product: linux
+  service: file_integrity
+# Evaluated by casebook.sigma against normalised AIDE events. Fields used:
+#   action (fim_added/fim_changed), target (path)
+detection:
+  selection:
+    action: 'fim_added'
+    target|contains: '/www/html/uploads/'
+  condition: selection
+fields:
+  - target
+  - action
+falsepositives:
+  - A legitimate deploy that writes into the uploads directory (should deploy elsewhere).
+level: high
+tags:
+  - attack.persistence
+  - attack.t1505.003

@@ -1,0 +1,62 @@
+# Human-judgment parts of the CASE-02 report. Factual findings are computed by
+# casebook/analytics/case02.py; this file supplies the analyst's reasoning only.
+case_id: CASE-02
+classification: TLP:AMBER
+severity: CRITICAL
+incident_type: Cloud account compromise via leaked IAM access key
+lead_analyst: JP Scirica (Tier 2 lab exercise)
+detection_source: GuardDuty + GitHub secret scanning
+
+ticket_correction: >
+  The Tier 1 ticket characterised this as crypto-mining only, in us-east-1, with
+  no data access. The investigation shows the attacker first exfiltrated three
+  objects (~141 MB) including customer PII and payment tokens from
+  northwind-customer-exports BEFORE mining, created a rogue admin IAM user for
+  persistence, and launched the GPU fleet in ap-south-1, not us-east-1.
+  Deactivating the developer key did not remove the attacker's own access key.
+
+business_impact: >
+  Customer PII and payment-token data left the account, which is a reportable
+  data-exfiltration event, not just a billing problem, and the rogue admin user
+  meant the attacker kept access even after Tier 1 disabled the leaked key. This
+  is a data-breach-grade incident with legal and customer-notification
+  implications.
+
+containment:
+  - action: Deactivate then delete the leaked key AND the attacker-created access key.
+    rationale: The rogue key (support-svc) is independent of the developer's key; both must go.
+    tradeoff: Delete rather than just deactivate once captured, to prevent re-enable.
+  - action: Delete the rogue IAM user support-svc and detach AdministratorAccess.
+    rationale: It is pure persistence with full privileges.
+    tradeoff: Snapshot the IAM config first for the forensic record.
+  - action: Terminate the four GPU instances - but snapshot volumes first if forensics is needed.
+    rationale: Stops the cost bleed and any staged tooling.
+    tradeoff: >
+      Immediate termination stops cost fastest; snapshotting the root volumes
+      first preserves evidence of what was deployed at a small extra cost and
+      delay. For a crypto-miner the staging is low-value, so snapshot-then-
+      terminate is a reasonable, cheap insurance step.
+  - action: Re-enable CloudTrail logging (StopLogging succeeded) and confirm the trail is intact.
+    rationale: Visibility must be restored before any further action.
+    tradeoff: None.
+
+recovery:
+  - Rotate every access key for dev-jchen and audit all keys older than 90 days.
+  - Block the public repo exposure: rewrite history / invalidate, not just delete the file.
+  - Review S3 bucket policies; enable Block Public Access and default-deny on the data bucket.
+  - Scope the data exfil for breach notification; engage legal and the DPO.
+  - Add an SCP denying iam:CreateUser / CreateAccessKey outside a break-glass path.
+
+lessons_learned:
+  - A single leaked long-lived key gave read access to a customer-data bucket - least privilege failed.
+  - No automated key rotation and no detection on keys committed to source control.
+  - GuardDuty caught the symptoms late; CloudTrail analytics would have caught the recon in minutes.
+  - '"Mining only" is a dangerous early assumption; always check for exfil and persistence first.'
+
+detection_gaps:
+  - gap: No alert on first use of an IAM user key from a new IP + first-seen user agent.
+    rule: detections/new_ip_useragent_key_use.sigma.yml
+  - gap: No alert on CreateUser -> CreateAccessKey -> AttachUserPolicy(AdministratorAccess) in a short window.
+    rule: detections/iam_persistence_chain.athena.sql
+  - gap: No EventBridge rule for StopLogging / DeleteTrail.
+    rule: detections/cloudtrail_tamper.eventbridge.json

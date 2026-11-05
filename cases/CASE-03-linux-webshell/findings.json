@@ -1,0 +1,221 @@
+{
+  "initial_access_request": {
+    "question": "initial_access_request",
+    "answer": "POST /app/upload.php",
+    "evidence": [
+      {
+        "file": "evidence/access.log",
+        "index": 8
+      }
+    ],
+    "note": "First POST from the attacker IP - the unrestricted file upload."
+  },
+  "web_shell_path": {
+    "question": "web_shell_path",
+    "answer": "/var/www/html/uploads/inv_8842.php",
+    "evidence": [
+      {
+        "file": "evidence/aide_diff.json",
+        "index": 0
+      }
+    ],
+    "note": "File-integrity shows a new file under the web upload dir."
+  },
+  "web_shell_url": {
+    "question": "web_shell_url",
+    "answer": "/uploads/inv_8842.php",
+    "evidence": [
+      {
+        "file": "evidence/access.log",
+        "index": 9
+      }
+    ],
+    "note": "URL the attacker drove with cmd= parameters."
+  },
+  "attacker_ips": {
+    "question": "attacker_ips",
+    "answer": [
+      "203.0.113.113"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/access.log",
+        "index": 9
+      },
+      {
+        "file": "evidence/access.log",
+        "index": 10
+      },
+      {
+        "file": "evidence/access.log",
+        "index": 11
+      }
+    ],
+    "note": "External IPs that uploaded and then invoked the web shell."
+  },
+  "commands_run": {
+    "question": "commands_run",
+    "answer": [
+      "id",
+      "uname -a",
+      "whoami",
+      "cat /etc/passwd"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/access.log",
+        "index": 9
+      },
+      {
+        "file": "evidence/access.log",
+        "index": 10
+      },
+      {
+        "file": "evidence/access.log",
+        "index": 11
+      },
+      {
+        "file": "evidence/access.log",
+        "index": 12
+      }
+    ],
+    "note": "Decoded cmd= parameters, corroborated by auditd EXECVE as www-data."
+  },
+  "privesc": {
+    "question": "privesc",
+    "answer": "sudo /usr/bin/tar by www-data",
+    "evidence": [
+      {
+        "file": "evidence/auth.log",
+        "index": 9
+      },
+      {
+        "file": "evidence/auditd.log",
+        "index": 4
+      }
+    ],
+    "note": "www-data ran a sudo-allowed binary as root (sudoers misconfiguration)."
+  },
+  "persistence_artifacts": {
+    "question": "persistence_artifacts",
+    "answer": [
+      "authorized_keys:/root/.ssh/authorized_keys",
+      "cron:/tmp/.sysupd/kworkerd",
+      "file:/tmp/.sysupd/kworkerd"
+    ],
+    "evidence": [
+      {
+        "file": "evidence/aide_diff.json",
+        "index": 1
+      },
+      {
+        "file": "evidence/aide_diff.json",
+        "index": 2
+      },
+      {
+        "file": "evidence/cron.log",
+        "index": 3
+      }
+    ],
+    "note": "SSH authorized_keys, a cron job and the miner binary on disk."
+  },
+  "c2_pool": {
+    "question": "c2_pool",
+    "answer": "203.0.113.77:3333",
+    "evidence": [
+      {
+        "file": "evidence/netflow.csv",
+        "index": 3
+      },
+      {
+        "file": "evidence/netflow.csv",
+        "index": 4
+      },
+      {
+        "file": "evidence/netflow.csv",
+        "index": 5
+      }
+    ],
+    "note": "Repeated outbound flows to a mining pool on tcp/3333."
+  },
+  "lateral_movement_target": {
+    "question": "lateral_movement_target",
+    "answer": "10.0.10.9",
+    "evidence": [
+      {
+        "file": "evidence/auth.log",
+        "index": 3
+      },
+      {
+        "file": "evidence/auth.log",
+        "index": 4
+      },
+      {
+        "file": "evidence/auth.log",
+        "index": 5
+      }
+    ],
+    "note": "SSH attempts originating from the web host's internal IP."
+  },
+  "lateral_movement_succeeded": {
+    "question": "lateral_movement_succeeded",
+    "answer": false,
+    "evidence": [
+      {
+        "file": "evidence/auth.log",
+        "index": 3
+      },
+      {
+        "file": "evidence/auth.log",
+        "index": 4
+      },
+      {
+        "file": "evidence/auth.log",
+        "index": 5
+      }
+    ],
+    "note": "Only Failed/closed auth lines from the web host - no Accepted = failed."
+  },
+  "log_tampering": {
+    "question": "log_tampering",
+    "answer": "truncate -s0 /var/log/nginx/access.log",
+    "evidence": [
+      {
+        "file": "evidence/access.log",
+        "index": 14
+      }
+    ],
+    "note": "Attacker truncated the nginx access log through the shell."
+  },
+  "ongoing": {
+    "question": "ongoing",
+    "answer": true,
+    "evidence": [
+      {
+        "file": "evidence/aide_diff.json",
+        "index": 1
+      },
+      {
+        "file": "evidence/aide_diff.json",
+        "index": 2
+      },
+      {
+        "file": "evidence/cron.log",
+        "index": 3
+      },
+      {
+        "file": "evidence/netflow.csv",
+        "index": 3
+      },
+      {
+        "file": "evidence/netflow.csv",
+        "index": 4
+      },
+      {
+        "file": "evidence/netflow.csv",
+        "index": 5
+      }
+    ],
+    "note": "Not over: cron + authorized_keys persist and the miner is still beaconing."
+  }
+}

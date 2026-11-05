@@ -1,0 +1,32 @@
+title: IAM access key used from untrusted IP with scripted user agent
+id: 7b3c2f10-aws2-4a01-9e11-casebook0201
+status: experimental
+description: >
+  Detects use of a long-lived IAM user access key from an IP outside the known
+  office/CI egress ranges with an SDK/CLI user agent typical of attacker tooling.
+  Written from CASE-02, where the leaked key was first used this way for recon.
+logsource:
+  product: aws
+  service: cloudtrail
+# Evaluated by casebook.sigma against normalised CloudTrail events. Fields used:
+#   principal_type, src_ip, user_agent
+detection:
+  selection:
+    principal_type: IAMUser
+    user_agent|contains: 'Boto3/'
+  untrusted_ip:
+    src_ip|startswith: '203.0.113.'
+  condition: selection and untrusted_ip
+fields:
+  - src_ip
+  - user_agent
+  - action
+  - access_key_id
+falsepositives:
+  - Developers running Boto3 from a new but legitimate network (verify the IP).
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1552.001
+  - attack.defense_evasion
+  - attack.t1078.004

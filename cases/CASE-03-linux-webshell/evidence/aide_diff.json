@@ -1,0 +1,37 @@
+[
+  {
+    "ts": "2026-10-19T06:00:30Z",
+    "change": "added",
+    "path": "/var/www/html/uploads/inv_8842.php",
+    "owner": "www-data",
+    "detail": "new file, mode 0644, 512 bytes"
+  },
+  {
+    "ts": "2026-10-19T06:21:00Z",
+    "change": "changed",
+    "path": "/root/.ssh/authorized_keys",
+    "owner": "root",
+    "detail": "size 0 -> 563, sha256 changed"
+  },
+  {
+    "ts": "2026-10-19T06:26:00Z",
+    "change": "added",
+    "path": "/tmp/.sysupd/kworkerd",
+    "owner": "root",
+    "detail": "new file, mode 0755, 4120320 bytes"
+  },
+  {
+    "ts": "2026-10-19T06:26:10Z",
+    "change": "added",
+    "path": "/tmp/.sysupd/pool.conf",
+    "owner": "root",
+    "detail": "new file, mode 0644, 182 bytes"
+  },
+  {
+    "ts": "2026-10-19T04:50:00Z",
+    "change": "changed",
+    "path": "/usr/bin/openssl",
+    "owner": "root",
+    "detail": "apt upgrade openssl 3.0.2-0ubuntu1.10 -> .12"
+  }
+]

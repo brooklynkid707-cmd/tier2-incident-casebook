@@ -1,0 +1,13 @@
+{
+  "_comment": "CASE-02 detection - CloudTrail tamper. Amazon EventBridge rule pattern that matches any attempt to stop or delete logging. Written from the lesson that StopLogging succeeded unnoticed. Attach a target (SNS/Lambda) to page the on-call.",
+  "Name": "casebook-cloudtrail-tamper",
+  "EventPattern": {
+    "source": ["aws.cloudtrail"],
+    "detail-type": ["AWS API Call via CloudTrail"],
+    "detail": {
+      "eventSource": ["cloudtrail.amazonaws.com"],
+      "eventName": ["StopLogging", "DeleteTrail", "UpdateTrail", "PutEventSelectors"]
+    }
+  },
+  "State": "ENABLED"
+}
