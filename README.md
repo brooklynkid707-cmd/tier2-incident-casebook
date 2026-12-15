@@ -1,3 +1,5 @@
+![Tier 2 Incident Casebook](docs/images/cover.png)
+
 # Tier 2 Incident Casebook (`casebook`)
 
 Three end-to-end Tier 2 SOC investigations - from Tier 1 escalation to scoped root cause, containment and lessons learned - reproducible from raw synthetic evidence.
